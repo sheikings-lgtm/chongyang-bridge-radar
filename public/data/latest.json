@@ -1,0 +1,32 @@
+{
+  "id": "2026-12-22T08:20",
+  "timestamp": "2026-12-22T00:20:00.000Z",
+  "date": "2026-12-22",
+  "time": "08:20",
+  "slot": "08:20",
+  "weekday": 2,
+  "durationMin": 13.2,
+  "staticDurationMin": 2.5,
+  "delayMin": 10.7,
+  "congestionRatio": 5.28,
+  "distanceKm": 0.9,
+  "providers": {
+    "google": {
+      "durationMin": 13.2,
+      "delayMin": 10.7
+    },
+    "tomtom": {
+      "durationMin": 14,
+      "delayMin": 11.5
+    }
+  },
+  "provider": "simulated_dual",
+  "isDemo": true,
+  "weather": {
+    "tempC": 22,
+    "rainMm": 0,
+    "weatherCode": 1,
+    "isRaining": false,
+    "summary": "多雲"
+  }
+}

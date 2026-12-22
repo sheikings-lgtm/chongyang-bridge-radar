@@ -1,0 +1,16 @@
+{
+  "name": "commute-watcher",
+  "version": "1.0.0",
+  "description": "個人每日通勤路況即時監控、歷史統計預測與手機 PWA 提醒工具",
+  "type": "module",
+  "scripts": {
+    "collect": "node scripts/collect.mjs",
+    "analyze": "node scripts/analyze.mjs",
+    "seed": "node scripts/seed-demo.mjs",
+    "serve": "node server.mjs",
+    "test": "node scripts/test-pipeline.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

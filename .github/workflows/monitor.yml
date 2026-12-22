@@ -1,0 +1,78 @@
+name: Morning Commute Monitor & Deploy
+
+on:
+  schedule:
+    # Taiwan time (UTC+8) Mon-Fri 07:40-07:55 -> UTC Sun-Thu 23:40-23:55
+    - cron: '40,45,50,55 23 * * 0-4'
+    # Taiwan time (UTC+8) Mon-Fri 08:00-09:15 -> UTC Mon-Fri 00:00-01:15
+    - cron: '*/5 0 * * 1-5'
+    - cron: '0,5,10,15 1 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      force_collect:
+        description: '立即強制抓取一次路況（即使不在早上時段）'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: commute-monitor
+  cancel-in-progress: false
+
+jobs:
+  collect-and-publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Collect live Google + TomTom traffic, update analytics & notify
+        env:
+          GOOGLE_MAPS_API_KEY: ${{ secrets.GOOGLE_MAPS_API_KEY }}
+          TOMTOM_API_KEY: ${{ secrets.TOMTOM_API_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
+          LINE_USER_ID: ${{ secrets.LINE_USER_ID }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force_collect }}" = "true" ]; then
+            node scripts/collect.mjs --force
+          else
+            node scripts/collect.mjs
+          fi
+
+      - name: Commit updated traffic records
+        run: |
+          git config user.name "commute-watcher-bot"
+          git config user.email "commute-watcher-bot@users.noreply.github.com"
+          git add public/data/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(data): update morning Chongyang Bridge traffic"
+            git push
+          fi
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload PWA artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: './public'
+
+      - name: Deploy PWA to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

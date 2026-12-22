@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#14532d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="description" content="三重進安街右轉上重陽橋 07:45–09:15 即時路況、Google 與 TomTom 雙來源準度實測、官方監視器與歷史熱力圖。" />
+  <title>重陽橋早安雷達 — 進安街上橋即時監控</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div>
+        <h1 class="app-title">重陽橋早安雷達</h1>
+        <p id="routeSubtitle" class="route-subtitle">進安街 → 右轉仁義街 → 集賢路上重陽橋</p>
+      </div>
+      <button id="refreshBtn" class="icon-btn" type="button" aria-label="重新整理最新路況">
+        重新整理
+      </button>
+    </header>
+
+    <div id="demoBanner" class="demo-banner hidden" role="status">
+      目前為示範資料。填入 TomTom 或 Google 金鑰（兩者都填可同時對比準度）後，將自動切換為這一段的真實每日路況。
+    </div>
+
+    <main class="content">
+      <!-- TAB 1: LIVE -->
+      <section id="tab-live" class="tab-panel active" aria-label="即時路況">
+        <article id="verdictCard" class="verdict-card status-moderate">
+          <div class="verdict-top">
+            <span id="statusLabel" class="status-tag">讀取中</span>
+            <span id="updatedAt" class="muted-meta">--:--</span>
+          </div>
+          <div class="hero-metric">
+            <span id="liveMinutes" class="hero-number">--</span>
+            <span class="hero-unit">分鐘（這一段約 900 公尺）</span>
+          </div>
+          <h2 id="verdictHeadline" class="verdict-headline">正在分析重陽橋上橋路況…</h2>
+          <p id="verdictDetail" class="verdict-detail">比對歷史資料中。</p>
+
+          <!-- Side-by-side Google vs TomTom readout -->
+          <div class="dual-strip">
+            <div class="engine-box">
+              <span class="engine-name">Google 預估</span>
+              <strong id="googleLiveVal" class="engine-val">-- 分</strong>
+            </div>
+            <div class="engine-box">
+              <span class="engine-name">TomTom 預估</span>
+              <strong id="tomtomLiveVal" class="engine-val">-- 分</strong>
+            </div>
+          </div>
+
+          <div class="quick-stats">
+            <div class="stat-item">
+              <span class="stat-label">比平常同時段</span>
+              <strong id="diffStat" class="stat-value">--</strong>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">沒車基準</span>
+              <strong id="freeFlowStat" class="stat-value">2.5 分</strong>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">目前天氣</span>
+              <strong id="weatherStat" class="stat-value">--</strong>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4 Official Live Cameras -->
+        <section class="panel">
+          <div class="panel-header">
+            <h2>重陽橋現場即時監視器（免費官方）</h2>
+            <span class="panel-meta">一鍵眼見為憑</span>
+          </div>
+          <p class="panel-desc">不確定系統準不準？點一下直接看重陽橋上橋口跟對岸士林下橋處有沒有排隊。</p>
+          <div id="cameraGrid" class="camera-grid"></div>
+        </section>
+
+        <!-- Today Sparkline (Dual Lines) -->
+        <section class="panel">
+          <div class="panel-header">
+            <h2>今日早間走勢（雙來源對比）</h2>
+            <span id="bestWindowHint" class="panel-meta">最佳時段計算中</span>
+          </div>
+          <div id="todaySparkline" class="chart-box"></div>
+          <div class="chart-legend">
+            <span><i class="dot dot-dry"></i>Google</span>
+            <span><i class="dot dot-rain"></i>TomTom</span>
+          </div>
+        </section>
+
+        <!-- Ground truth check + accuracy scoreboard -->
+        <section class="panel">
+          <div class="panel-header">
+            <h2>實測對決：你今天實際開了幾分鐘？</h2>
+            <span id="accuracyBadge" class="panel-meta">累積實測判定誰較準</span>
+          </div>
+          <div id="accuracyScoreboard" class="dual-strip" style="margin-bottom:12px;"></div>
+          <form id="manualLogForm" class="manual-form">
+            <div class="two-col">
+              <label class="field">
+                <span>出發時間</span>
+                <input id="manualTime" type="time" value="08:20" required />
+              </label>
+              <label class="field">
+                <span>實際花費（分）</span>
+                <input id="manualDuration" type="number" min="1" max="60" step="0.5" value="8" required />
+              </label>
+            </div>
+            <label class="field checkbox-field">
+              <input id="manualRain" type="checkbox" />
+              <span>今天有下雨</span>
+            </label>
+            <button type="submit" class="primary-btn">記錄實際時間（自動對比 Google vs TomTom 誤差）</button>
+          </form>
+          <p id="manualFeedback" class="feedback-text" aria-live="polite"></p>
+        </section>
+      </section>
+
+      <!-- TAB 2: HEATMAP -->
+      <section id="tab-heatmap" class="tab-panel" aria-label="歷史塞車熱力圖">
+        <section class="panel">
+          <div class="panel-header">
+            <h2>星期 × 出發時間塞車熱力圖</h2>
+            <span id="trackedDaysMeta" class="panel-meta">-- 天累積</span>
+          </div>
+          <p class="panel-desc">點擊任一格可查看這一段路的平均時間、最塞上限（P90）、下雨天加時，以及 Google vs TomTom 各自平均。</p>
+          <div id="heatmapContainer" class="heatmap-wrap"></div>
+          <div class="legend-row">
+            <span>順暢（≤5分）</span>
+            <span class="legend-bar" aria-hidden="true"></span>
+            <span>爆塞（≥12分）</span>
+          </div>
+        </section>
+
+        <section id="cellInspector" class="panel inspector-panel">
+          <div class="panel-header">
+            <h2 id="inspectorTitle">點擊上方任一時段查看細節</h2>
+            <span id="inspectorCount" class="panel-meta"></span>
+          </div>
+          <div id="inspectorBody" class="inspector-grid"></div>
+        </section>
+      </section>
+
+      <!-- TAB 3: TRENDS -->
+      <section id="tab-trends" class="tab-panel" aria-label="趨勢與預測">
+        <section class="panel">
+          <div class="panel-header">
+            <h2>07:40–09:10 預測曲線</h2>
+            <div id="weekdayPills" class="pill-group" role="tablist" aria-label="選擇星期"></div>
+          </div>
+          <p class="panel-desc">比較晴天平均、下雨天預估與最塞 90% 上限，一眼抓出重陽橋幾點開始回堵。</p>
+          <div id="trendChart" class="chart-box"></div>
+          <div class="chart-legend">
+            <span><i class="dot dot-dry"></i>晴天平均</span>
+            <span><i class="dot dot-rain"></i>下雨天預估</span>
+            <span><i class="dot dot-p90"></i>最塞上限 (P90)</span>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>各星期黃金出門時段（8:00–9:00）</h2>
+            <span id="rainImpactBadge" class="panel-meta">雨天影響 --</span>
+          </div>
+          <div id="weekdaySummaryList" class="summary-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>近期每日紀錄</h2>
+            <span class="panel-meta">最近 7 個監控日</span>
+          </div>
+          <div id="recentDaysList" class="recent-list"></div>
+        </section>
+      </section>
+
+      <!-- TAB 4: SETTINGS -->
+      <section id="tab-settings" class="tab-panel" aria-label="提醒與設定">
+        <section class="panel">
+          <div class="panel-header">
+            <h2>這一段路的提醒門檻</h2>
+            <span class="panel-meta">儲存在此手機</span>
+          </div>
+          <form id="settingsForm" class="settings-form">
+            <label class="field">
+              <span>沒車門檻（低於幾分鐘顯示「立刻出門」）</span>
+              <input id="goodThresholdInput" type="number" min="2" max="15" value="5" />
+            </label>
+            <label class="field">
+              <span>爆塞門檻（高於幾分鐘顯示「重陽橋回堵中」）</span>
+              <input id="jamThresholdInput" type="number" min="6" max="30" value="12" />
+            </label>
+            <button type="submit" class="primary-btn">儲存門檻</button>
+          </form>
+          <p id="settingsFeedback" class="feedback-text" aria-live="polite"></p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>如何加到手機桌面？</h2>
+          </div>
+          <ol class="guide-list">
+            <li><strong>iPhone (Safari)</strong>：點下方「分享」→「加入主畫面」，桌面就會出現 App 圖示。</li>
+            <li><strong>Android (Chrome)</strong>：點右上角「⋮」→「加到主畫面」或「安裝應用程式」。</li>
+            <li><strong>手機推播提醒</strong>：免費安裝 <code>ntfy</code> App 訂閱你的專屬頻道，早上只要這一段掉回 5 分鐘內或衝破 12 分鐘就會主動跳通知。</li>
+          </ol>
+        </section>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="主要導覽">
+      <button class="nav-btn active" data-tab="live" type="button"><span class="nav-label">即時</span></button>
+      <button class="nav-btn" data-tab="heatmap" type="button"><span class="nav-label">熱力圖</span></button>
+      <button class="nav-btn" data-tab="trends" type="button"><span class="nav-label">趨勢</span></button>
+      <button class="nav-btn" data-tab="settings" type="button"><span class="nav-label">設定</span></button>
+    </nav>
+  </div>
+  <script src="./app.js" type="module"></script>
+</body>
+</html>

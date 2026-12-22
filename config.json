@@ -1,0 +1,64 @@
+{
+  "routeName": "進安街 → 右轉仁義街 → 集賢路上重陽橋",
+  "timezone": "Asia/Taipei",
+  "origin": {
+    "label": "三重區進安街（合康達觀附近）",
+    "address": "新北市三重區進安街80號",
+    "lat": 25.0846,
+    "lng": 121.4959
+  },
+  "waypoint": {
+    "label": "進安街 × 仁義街口（右轉進集賢路）",
+    "address": "新北市三重區進安街與仁義街口",
+    "lat": 25.0869,
+    "lng": 121.4945
+  },
+  "destination": {
+    "label": "重陽大橋（三重上橋段往士林方向）",
+    "address": "重陽大橋",
+    "lat": 25.085028,
+    "lng": 121.502194
+  },
+  "monitorWindow": {
+    "weekdaysOnly": true,
+    "startTime": "07:45",
+    "endTime": "09:15",
+    "slotMinutes": 10
+  },
+  "alerts": {
+    "goodTimeThresholdMin": 5,
+    "heavyJamThresholdMin": 12,
+    "suddenSpikeMin": 4,
+    "cooldownMinutes": 20
+  },
+  "cameras": [
+    {
+      "id": "C000249",
+      "name": "三重區重陽橋（上橋口最關鍵）",
+      "desc": "直接看重陽橋三重端上橋車流是否開始排隊",
+      "url": "https://www.ictwlive.com/camera/C000249",
+      "officialUrl": "https://e.ntpc.gov.tw/layer-info/cctv_ntp/C000249"
+    },
+    {
+      "id": "C000166",
+      "name": "三重區集賢路、三信路口",
+      "desc": "看集賢路往重陽橋方向是否已回堵成車陣",
+      "url": "https://e.ntpc.gov.tw/layer-info/cctv_ntp/C000166",
+      "officialUrl": "https://tw.live/city/newtaipeicity/sanchong/"
+    },
+    {
+      "id": "sanchong-ziqiang-renyi",
+      "name": "三重區自強路五段、仁義街口",
+      "desc": "重陽橋旁支線匯流點即時車況",
+      "url": "https://tw.live/city/newtaipeicity/sanchong/",
+      "officialUrl": "https://atis.ntpc.gov.tw/"
+    },
+    {
+      "id": "taipei-048",
+      "name": "台北市 048-中正重陽橋（對岸士林端）",
+      "desc": "對岸下橋處一旦卡住，通常 5 分鐘內會回堵到三重端",
+      "url": "https://tw.live/city/taipeicity/shilin/",
+      "officialUrl": "https://tw.live/city/taipeicity/shilin/"
+    }
+  ]
+}

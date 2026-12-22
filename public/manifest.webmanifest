@@ -1,0 +1,18 @@
+{
+  "name": "重陽橋早安雷達 — 進安街上橋即時監控",
+  "short_name": "重陽橋雷達",
+  "description": "三重進安街右轉仁義街、集賢路上重陽橋即時路況、Google 與 TomTom 雙來源準度實測、官方監視器與歷史熱力圖",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f5f1",
+  "theme_color": "#14532d",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
