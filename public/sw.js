@@ -1,4 +1,4 @@
-const CACHE_NAME = 'commute-watcher-v1';
+const CACHE_NAME = 'commute-watcher-v2';
 const APP_SHELL = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', (event) => {
@@ -17,15 +17,17 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
-  // Always network-first for live traffic JSON data
-  if (url.pathname.includes('/data/') || url.pathname.startsWith('/api/')) {
-    event.respondWith(
-      fetch(event.request).catch(() => caches.match(event.request)),
-    );
-    return;
-  }
+  if (url.origin !== self.location.origin) return;
+  // Network-first so phone always gets the freshest traffic data and latest UI updates
   event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request)),
+    fetch(event.request)
+      .then((res) => {
+        const clone = res.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
+        return res;
+      })
+      .catch(() => caches.match(event.request)),
   );
 });

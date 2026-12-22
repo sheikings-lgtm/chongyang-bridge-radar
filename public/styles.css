@@ -514,7 +514,8 @@ body {
 }
 
 .field input[type="time"],
-.field input[type="number"] {
+.field input[type="number"],
+.field input[type="password"] {
   font: inherit;
   font-size: 0.95rem;
   color: var(--ink);
@@ -545,6 +546,32 @@ body {
 
 .primary-btn:hover {
   background: var(--primary-hover);
+}
+
+.secondary-btn {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-subtle);
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 12px 14px;
+  cursor: pointer;
+}
+
+.instant-banner {
+  margin: 4px 16px 8px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: var(--go-bg);
+  border: 1px solid hsl(148, 38%, 76%);
+  color: var(--go-ink);
+  font-size: 0.8rem;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  cursor: pointer;
 }
 
 .feedback-text {
