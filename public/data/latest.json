@@ -1,32 +1,29 @@
 {
-  "id": "2026-12-22T08:20",
-  "timestamp": "2026-12-22T00:20:00.000Z",
+  "id": "2026-12-22T15:58",
+  "timestamp": "2026-12-22T07:58:26.970Z",
   "date": "2026-12-22",
-  "time": "08:20",
-  "slot": "08:20",
+  "time": "15:58",
+  "slot": "15:50",
   "weekday": 2,
-  "durationMin": 13.2,
-  "staticDurationMin": 2.5,
-  "delayMin": 10.7,
-  "congestionRatio": 5.28,
-  "distanceKm": 0.9,
+  "durationMin": 2.2,
+  "staticDurationMin": 2.2,
+  "delayMin": 0,
+  "congestionRatio": 1,
+  "distanceKm": 1.25,
   "providers": {
-    "google": {
-      "durationMin": 13.2,
-      "delayMin": 10.7
-    },
+    "google": null,
     "tomtom": {
-      "durationMin": 14,
-      "delayMin": 11.5
+      "durationMin": 2.2,
+      "delayMin": 0
     }
   },
-  "provider": "simulated_dual",
-  "isDemo": true,
+  "provider": "tomtom",
+  "isDemo": false,
   "weather": {
-    "tempC": 22,
+    "tempC": 21.5,
     "rainMm": 0,
-    "weatherCode": 1,
+    "weatherCode": 0,
     "isRaining": false,
-    "summary": "多雲"
+    "summary": "晴朗"
   }
 }
