@@ -27,5 +27,37 @@
       "isRaining": false,
       "summary": "晴朗"
     }
+  },
+  {
+    "id": "2026-12-22T16:02",
+    "timestamp": "2026-12-22T08:02:55.959Z",
+    "date": "2026-12-22",
+    "time": "16:02",
+    "slot": "16:00",
+    "weekday": 2,
+    "durationMin": 2.2,
+    "staticDurationMin": 2.2,
+    "delayMin": 0,
+    "congestionRatio": 1,
+    "distanceKm": 1.26,
+    "providers": {
+      "google": {
+        "durationMin": 2.2,
+        "delayMin": 0
+      },
+      "tomtom": {
+        "durationMin": 2.2,
+        "delayMin": 0
+      }
+    },
+    "provider": "google+tomtom",
+    "isDemo": false,
+    "weather": {
+      "tempC": 21.2,
+      "rainMm": 0,
+      "weatherCode": 0,
+      "isRaining": false,
+      "summary": "晴朗"
+    }
   }
 ]

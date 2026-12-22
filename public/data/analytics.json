@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T07:58:27.688Z",
+  "generatedAt": "2026-12-22T08:02:57.135Z",
   "routeName": "進安街 → 右轉仁義街 → 集賢路上重陽橋",
   "originLabel": "三重區進安街（合康達觀附近）",
   "destinationLabel": "重陽大橋（三重上橋段往士林方向）",
@@ -35,7 +35,7 @@
   ],
   "isDemoDataset": false,
   "summary": {
-    "totalSamples": 1,
+    "totalSamples": 2,
     "trackedDays": 1,
     "baseFreeFlowMin": 2.2,
     "rainPenaltyMin": 0,
@@ -53,28 +53,31 @@
     ]
   },
   "latest": {
-    "id": "2026-12-22T15:58",
-    "timestamp": "2026-12-22T07:58:26.970Z",
+    "id": "2026-12-22T16:02",
+    "timestamp": "2026-12-22T08:02:55.959Z",
     "date": "2026-12-22",
-    "time": "15:58",
-    "slot": "15:50",
+    "time": "16:02",
+    "slot": "16:00",
     "weekday": 2,
     "durationMin": 2.2,
     "staticDurationMin": 2.2,
     "delayMin": 0,
     "congestionRatio": 1,
-    "distanceKm": 1.25,
+    "distanceKm": 1.26,
     "providers": {
-      "google": null,
+      "google": {
+        "durationMin": 2.2,
+        "delayMin": 0
+      },
       "tomtom": {
         "durationMin": 2.2,
         "delayMin": 0
       }
     },
-    "provider": "tomtom",
+    "provider": "google+tomtom",
     "isDemo": false,
     "weather": {
-      "tempC": 21.5,
+      "tempC": 21.2,
       "rainMm": 0,
       "weatherCode": 0,
       "isRaining": false,
@@ -91,9 +94,9 @@
     "bestWindowMean": null
   },
   "providerComparison": {
-    "pairedSamples": 0,
-    "avgAbsGapMin": null,
-    "googleMinusTomTomAvgMin": null,
+    "pairedSamples": 1,
+    "avgAbsGapMin": 0,
+    "googleMinusTomTomAvgMin": 0,
     "manualCheckCount": 0,
     "googleMaeMin": null,
     "tomtomMaeMin": null,
@@ -105,6 +108,15 @@
       "slot": "15:50",
       "durationMin": 2.2,
       "googleMin": null,
+      "tomtomMin": 2.2,
+      "delayMin": 0,
+      "isRaining": false
+    },
+    {
+      "time": "16:02",
+      "slot": "16:00",
+      "durationMin": 2.2,
+      "googleMin": 2.2,
       "tomtomMin": 2.2,
       "delayMin": 0,
       "isRaining": false
@@ -1101,7 +1113,7 @@
       "weekday": 2,
       "weekdayLabel": "週二",
       "rained": false,
-      "count": 1,
+      "count": 2,
       "mean": 2.2,
       "median": 2.2,
       "min": 2.2,
